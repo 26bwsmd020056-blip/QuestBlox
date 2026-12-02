@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuestBlox | Free Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2bb8ff;--deep:#1556ff;--chalk:#f4f8ff;--mut:#9fb4cf;--line:rgba(120,190,255,.25);--d:"Russo One",Impact,sans-serif;--u:"Rajdhani","Arial Narrow",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--chalk);font:600 18px/1.35 var(--u)}
+[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.page{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.logo{display:block;width:min(840px,96vw);height:auto;margin:0 auto;mix-blend-mode:screen;filter:drop-shadow(0 0 30px rgba(43,184,255,.4))}
+.logo-fb{font:400 clamp(48px,12vw,110px)/1 var(--d);text-align:center;color:#fff;text-shadow:0 0 30px var(--blue)}
+.tag{margin:6px 0 18px;text-align:center;font-size:21px;color:var(--mut)}
+.search{display:block;width:min(560px,100%);margin:0 auto 18px;padding:14px 18px;font:600 19px var(--u);color:#fff;background:rgba(8,14,30,.75);border:2px solid var(--line);border-radius:999px;outline:0}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(43,184,255,.2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.chip{flex:none;font:700 17px var(--u);color:var(--chalk);background:rgba(8,14,30,.75);border:2px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#02101c}
+.chip small{opacity:.7;margin-left:4px}
+.chip.empty{opacity:.55}
+h2{font:400 28px var(--d);margin:26px 0 12px;letter-spacing:.02em}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:2px solid var(--blue);border-radius:18px;overflow:hidden;background:rgba(6,12,28,.8);box-shadow:0 0 40px rgba(43,184,255,.25);cursor:pointer}
+.hero .cover{min-height:260px;font-size:120px}
+.hero .info{padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.hero h3{font:400 clamp(30px,5vw,46px)/1.05 var(--d);margin:0}
+.hero p{margin:0;font-size:20px;color:#d6e4f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:rgba(6,12,28,.82);border:2px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 8px 30px rgba(43,184,255,.3);outline:0}
+.cover{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;font-size:78px;background-size:cover}
+.cover .emo{filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 55%)}
+.fav{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer;padding:0}
+.fav.on{color:#ff5b7a;border-color:#ff5b7a}
+.body{padding:12px 14px 4px;flex:1}
+.body h3{margin:0 0 4px;font:400 22px/1.1 var(--d)}
+.body p{margin:0 0 8px;color:#c4d4ea;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:2px 9px;border-radius:99px;background:rgba(43,184,255,.14);border:1px solid var(--line);color:#bfe6ff}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 12px;gap:8px}
+.play{font:700 17px var(--u);color:#02101c;background:var(--blue);padding:5px 14px;border-radius:99px}
+.by{font:700 18px var(--u);color:#fff;text-align:right;text-shadow:0 0 12px var(--blue)}
+.soon{border-style:dashed;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--mut);min-height:200px;cursor:default}
+.soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.empty-msg{padding:40px 10px;text-align:center;color:var(--mut);font-size:21px}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+.link{background:none;border:0;color:var(--blue);font:700 18px var(--u);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+#player{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+.pbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top,0px));background:#050b1a;border-bottom:2px solid var(--blue)}
+.pbar .pt{flex:1;min-width:140px}
+.pbar b{font:400 20px var(--d)}
+.pbar .pby{display:block;font-weight:700;color:#fff;text-shadow:0 0 10px var(--blue)}
+.pbtn{font:700 17px var(--u);color:#fff;background:transparent;border:2px solid var(--chalk);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none}
+.pbtn.red{background:#ef3b4c;border-color:#ef3b4c}
+#pFrame{flex:1;width:100%;border:0;background:#000}
+#maker{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);display:flex;overflow:auto;padding:16px}
+.mbox{margin:auto;width:min(720px,100%);background:#07101f;border:2px solid var(--blue);border-radius:16px;padding:20px;display:grid;gap:10px}
+.mbox h2{margin:0}
+.mbox label{display:grid;gap:4px;font-size:16px;color:var(--mut)}
+.mbox input,.mbox textarea{font:600 18px var(--u);color:#fff;background:#000;border:2px solid var(--line);border-radius:8px;padding:9px 12px;width:100%}
+.mbox textarea{min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.mcats{display:flex;flex-wrap:wrap;gap:6px}
+.mcats label{display:flex;grid-auto-flow:column;align-items:center;gap:6px;color:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:15px}
+.mcats input{width:auto}
+.btn:focus-visible,.chip:focus-visible,.pbtn:focus-visible,.link:focus-visible,.fav:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .cover{min-height:180px;font-size:90px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="page">
+  <img class="logo" src="logo.jpeg" alt="QuestBlox" onerror="this.outerHTML='<div class=logo-fb>QUESTBLOX</div>'">
+  <p class="tag">Free games. Pick one and play.</p>
+  <input class="search" id="q" type="search" placeholder="Search games, creators, categories" aria-label="Search games">
+  <nav class="chips" id="chips" aria-label="Categories"></nav>
+  <section id="featWrap"></section>
+  <h2 id="gridTitle">All games</h2>
+  <section class="grid" id="grid"></section>
+  <footer>
+    <button class="link" id="openMaker" type="button">Card Maker: build a new game card</button>
+    <p>QuestBlox. Every game belongs to its creator.</p>
+  </footer>
+</main>
+
+<div id="player" hidden>
+  <div class="pbar">
+    <button class="pbtn red" id="pClose" type="button">Close</button>
+    <div class="pt"><b id="pName"></b><span class="pby" id="pBy"></span></div>
+    <a class="pbtn" id="pNew" target="_blank" rel="noopener">Open in new tab</a>
+    <button class="pbtn" id="pFull" type="button">Fullscreen</button>
+  </div>
+  <iframe id="pFrame" title="Game" allow="fullscreen; gamepad; autoplay; clipboard-write"></iframe>
+</div>
+
+<div id="maker" hidden>
+  <div class="mbox" role="dialog" aria-label="Card Maker">
+    <h2>Card Maker</h2>
+    <label>Emoji<input id="mEmoji" value="🎮" maxlength="4"></label>
+    <label>Game name<input id="mName" placeholder="My Game"></label>
+    <label>Description<input id="mDesc" placeholder="One short line about the game"></label>
+    <label>Game link<input id="mUrl" placeholder="https://..."></label>
+    <label>Creator name<input id="mBy" placeholder="Creator name"></label>
+    <div class="mcats" id="mCats"></div>
+    <label>Copy this and paste it inside GAMES in index.html (add a comma after the last game)<textarea id="mOut" readonly></textarea></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="pbtn" id="mCopy" type="button">Copy code</button>
+      <button class="pbtn red" id="mClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE: YOUR GAMES
+   To add a game: copy one block { ... }, paste it below the last one,
+   put a comma between blocks, and change the values.
+   - emoji   : the big picture on the card
+   - name    : game title
+   - desc    : one short line
+   - url     : the game link (must start with https://)
+   - creator : shown bold at the bottom right of the card as "by ..."
+   - cats    : categories, spelled exactly like the CATEGORIES list below
+   - colors  : (optional) two colours for the cover, e.g. ["#1556ff","#2bb8ff"]
+   - featured: (optional) true = big card at the top (use on one game)
+   Tip: the Card Maker button at the bottom of the page writes this for you.
+   ===================================================================== */
+var GAMES = [
+  { emoji:"⚔️", name:"Duelyard", desc:"Knock your rival off the arena in a 3D platform duel. Pick a weapon, play the CPU or a friend.",
+    url:"https://25bwsmd020050-tech.github.io/DuelYard/", creator:"Shaurya Thakkar",
+    cats:["Fighting","2 Player","Platformer","3D"], colors:["#3a2a5c","#d9703f"], featured:true }
+  // ,{ emoji:"🏎️", name:"Next Game", desc:"...", url:"https://...", creator:"...", cats:["Racing"] }
+];
+
+/* Category list: add or rename anything here. */
+var CATEGORIES = [
+  ["2D","🟦"],["3D","🧊"],["Racing","🏎️"],["Shooting","🔫"],["Battle Royale","🪂"],["Mystery","🕵️"],
+  ["Fighting","🥊"],["Puzzle","🧩"],["Adventure","🗺️"],["Sports","⚽"],["Survival","🏕️"],["Strategy","♟️"],
+  ["2 Player","👥"],["Multiplayer","🌐"],["Horror","👻"],["Platformer","🏃"],["Arcade","🕹️"],["Simulator","🚜"],["Zombie","🧟"],["Obby","🧱"]
+];
+/* ===================== END OF EDIT AREA ===================== */
+
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function safe(u){return /^https?:\/\//i.test(u)?u:'#'}
+  var store={get:function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  var favs=store.get('qb_favs',[]),recent=store.get('qb_recent',[]),cat='All',query='';
+  var catEmoji={};CATEGORIES.forEach(function(c){catEmoji[c[0]]=c[1]});
+
+  function bg(g){var c=g.colors||['#1556ff','#2bb8ff'];return 'linear-gradient(135deg,'+esc(c[0])+','+esc(c[1])+')'}
+  function tags(g){return '<div class="tags">'+(g.cats||[]).map(function(c){return '<span>'+esc((catEmoji[c]||'')+' '+c)+'</span>'}).join('')+'</div>'}
+  function card(g){
+    var on=favs.indexOf(g.name)>=0;
+    return '<article class="card" tabindex="0" data-g="'+esc(g.name)+'" aria-label="Play '+esc(g.name)+'">'+
+      '<div class="cover" style="background:'+bg(g)+'"><span class="emo">'+esc(g.emoji)+'</span>'+
+      '<button class="fav'+(on?' on':'')+'" type="button" aria-label="Favorite" aria-pressed="'+on+'">'+(on?'♥':'♡')+'</button></div>'+
+      '<div class="body"><h3>'+esc(g.name)+'</h3><p>'+esc(g.desc)+'</p>'+tags(g)+'</div>'+
+      '<div class="foot"><span class="play">Play</span><span class="by">by '+esc(g.creator)+'</span></div></article>';
+  }
+  function matches(g){
+    if(cat==='Favorites'&&favs.indexOf(g.name)<0)return false;
+    if(cat==='Recent'&&recent.indexOf(g.name)<0)return false;
+    if(cat!=='All'&&cat!=='Favorites'&&cat!=='Recent'&&(g.cats||[]).indexOf(cat)<0)return false;
+    if(!query)return true;
+    return (g.name+' '+g.desc+' '+g.creator+' '+(g.cats||[]).join(' ')).toLowerCase().indexOf(query)>=0;
+  }
+  function chips(){
+    var items=[['All','🌌',GAMES.length],['Favorites','❤️',favs.length],['Recent','🕘',recent.length]];
+    CATEGORIES.forEach(function(c){items.push([c[0],c[1],GAMES.filter(function(g){return(g.cats||[]).indexOf(c[0])>=0}).length])});
+    $('#chips').innerHTML=items.map(function(i){
+      return '<button class="chip'+(cat===i[0]?' on':'')+(i[2]?'':' empty')+'" type="button" data-c="'+esc(i[0])+'">'+i[1]+' '+esc(i[0])+'<small>'+i[2]+'</small></button>';
+    }).join('');
+  }
+  function render(){
+    chips();
+    var list=GAMES.filter(matches),feat=null;
+    if(cat==='All'&&!query){feat=GAMES.filter(function(g){return g.featured})[0]||null}
+    $('#featWrap').innerHTML=feat?'<h2>Featured</h2><article class="hero" data-g="'+esc(feat.name)+'" tabindex="0"><div class="cover" style="background:'+bg(feat)+'"><span class="emo">'+esc(feat.emoji)+'</span></div><div class="info"><h3>'+esc(feat.name)+'</h3><p>'+esc(feat.desc)+'</p>'+tags(feat)+'<div class="foot" style="padding:0"><span class="play">Play now</span><span class="by">by '+esc(feat.creator)+'</span></div></div></article>':'';
+    $('#gridTitle').textContent=cat==='All'?(query?'Search results':'All games'):cat;
+    if(!list.length){$('#grid').innerHTML='<div class="empty-msg" style="grid-column:1/-1">'+(cat==='Favorites'?'Tap the heart on a game to save it here.':cat==='Recent'?'Games you play will show up here.':'No games here yet. More are coming soon.')+'</div>';return}
+    $('#grid').innerHTML=list.map(card).join('')+((cat==='All'&&!query)?'<div class="card soon"><div><div style="font-size:54px">🚀</div><p>More games are landing soon.</p></div></div>':'');
+  }
+  function find(n){return GAMES.filter(function(g){return g.name===n})[0]}
+  function open(n){
+    var g=find(n);if(!g)return;
+    $('#pName').textContent=g.emoji+' '+g.name;$('#pBy').textContent='by '+g.creator;
+    $('#pNew').href=safe(g.url);$('#pFrame').src=safe(g.url);$('#player').hidden=false;document.body.style.overflow='hidden';
+    recent=[g.name].concat(recent.filter(function(r){return r!==g.name})).slice(0,12);store.set('qb_recent',recent);
+  }
+  function close(){$('#player').hidden=true;$('#pFrame').src='about:blank';document.body.style.overflow='';render()}
+  function act(e){
+    var f=e.target.closest('.fav'),el=e.target.closest('[data-g]');if(!el)return;
+    var n=el.getAttribute('data-g');
+    if(f){var i=favs.indexOf(n);if(i>=0)favs.splice(i,1);else favs.push(n);store.set('qb_favs',favs);render();return}
+    open(n);
+  }
+  ['#grid','#featWrap'].forEach(function(s){
+    $(s).addEventListener('click',act);
+    $(s).addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-g]')){e.preventDefault();open(e.target.getAttribute('data-g'))}});
+  });
+  $('#chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){cat=b.getAttribute('data-c');render()}});
+  $('#q').addEventListener('input',function(){query=this.value.trim().toLowerCase();render()});
+  $('#pClose').addEventListener('click',close);
+  $('#pFull').addEventListener('click',function(){var f=$('#pFrame'),r=f.requestFullscreen||f.webkitRequestFullscreen;try{if(r)r.call(f);else $('#pNew').click()}catch(e){$('#pNew').click()}});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#maker').hidden)$('#maker').hidden=true;else if(!$('#player').hidden)close()}});
+
+  /* Card Maker */
+  $('#mCats').innerHTML=CATEGORIES.map(function(c){return '<label><input type="checkbox" value="'+esc(c[0])+'">'+c[1]+' '+esc(c[0])+'</label>'}).join('');
+  function make(){
+    var cs=Array.prototype.map.call(document.querySelectorAll('#mCats input:checked'),function(i){return i.value});
+    $('#mOut').value=',{ emoji:'+JSON.stringify($('#mEmoji').value)+', name:'+JSON.stringify($('#mName').value)+', desc:'+JSON.stringify($('#mDesc').value)+
+      ',\n  url:'+JSON.stringify($('#mUrl').value)+', creator:'+JSON.stringify($('#mBy').value)+', cats:'+JSON.stringify(cs)+' }';
+  }
+  $('#maker').addEventListener('input',make);$('#maker').addEventListener('change',make);
+  $('#openMaker').addEventListener('click',function(){$('#maker').hidden=false;make()});
+  $('#mClose').addEventListener('click',function(){$('#maker').hidden=true});
+  $('#mCopy').addEventListener('click',function(){var t=$('#mOut');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='Copied';var b=this;setTimeout(function(){b.textContent='Copy code'},1500)});
+
+  render();
+
+  /* Background: black and white supernova, twinkling stars, crashing stars */
+  var c=$('#sky'),x=c.getContext('2d'),W,H,stars=[],meteors=[],fx=[],t=0,burst=-1,D;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);stars=[];
+    for(var i=0,n=Math.floor(W*H/3600);i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:.3+Math.random()*1.3,p:Math.random()*6,s:.6+Math.random()*2.2})}
+  function spawn(){
+    var tx=Math.random()*W,ty=H*(.45+Math.random()*.5),sx=tx+(Math.random()-.5)*W*.7,sy=-30,dx=tx-sx,dy=ty-sy,l=Math.hypot(dx,dy),v=9+Math.random()*6;
+    meteors.push({x:sx,y:sy,vx:dx/l*v,vy:dy/l*v,tx:tx,ty:ty,sz:1.4+Math.random()*1.8})}
+  function crash(m){
+    fx.push({k:'ring',x:m.tx,y:m.ty,r:2,life:1});fx.push({k:'flash',x:m.tx,y:m.ty,life:1});
+    for(var i=0;i<22;i++){var a=Math.random()*6.283,s=1+Math.random()*4;fx.push({k:'p',x:m.tx,y:m.ty,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,life:1})}}
+  function draw(){
+    x.clearRect(0,0,W,H);x.fillStyle='#000';x.fillRect(0,0,W,H);
+    var cx=W*.5,cy=H*.3,R=Math.max(W,H)*.6,pulse=.12+.05*Math.sin(t*.7);
+    var g=x.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,'rgba(255,255,255,'+(pulse*1.6)+')');g.addColorStop(.25,'rgba(200,200,200,'+pulse*.55+')');g.addColorStop(1,'rgba(0,0,0,0)');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.save();x.translate(cx,cy);x.rotate(t*.03);
+    for(var k=0;k<12;k++){x.rotate(Math.PI/6);x.fillStyle='rgba(255,255,255,'+(.035+.015*Math.sin(t+k))+')';x.beginPath();x.moveTo(0,0);x.lineTo(R,-9);x.lineTo(R,9);x.closePath();x.fill()}
+    x.restore();
+    if(burst>=0){var b=burst/9;x.strokeStyle='rgba(255,255,255,'+(.35*(1-b))+')';x.lineWidth=2+10*(1-b);x.beginPath();x.arc(cx,cy,b*R*1.1,0,6.283);x.stroke()}
+    for(var i=0;i<stars.length;i++){var s=stars[i],a=.35+.65*Math.abs(Math.sin(t*s.s*.5+s.p));x.fillStyle='rgba(255,255,255,'+a+')';x.fillRect(s.x,s.y,s.r,s.r)}
+    for(var j=meteors.length-1;j>=0;j--){var m=meteors[j];m.x+=m.vx;m.y+=m.vy;
+      var l=Math.hypot(m.vx,m.vy),tx=m.x-m.vx/l*130,ty=m.y-m.vy/l*130,gr=x.createLinearGradient(m.x,m.y,tx,ty);
+      gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,0)');
+      x.strokeStyle=gr;x.lineWidth=m.sz;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(tx,ty);x.stroke();
+      x.fillStyle='#fff';x.beginPath();x.arc(m.x,m.y,m.sz+1,0,6.283);x.fill();
+      if(m.y>=m.ty){crash(m);meteors.splice(j,1)}}
+    for(var q=fx.length-1;q>=0;q--){var f=fx[q];
+      if(f.k==='ring'){f.r+=3.2;f.life-=.03;x.strokeStyle='rgba(255,255,255,'+Math.max(0,f.life*.7)+')';x.lineWidth=2;x.beginPath();x.ellipse(f.x,f.y,f.r,f.r*.35,0,0,6.283);x.stroke()}
+      else if(f.k==='flash'){f.life-=.07;var fg=x.createRadialGradient(f.x,f.y,0,f.x,f.y,60);fg.addColorStop(0,'rgba(255,255,255,'+Math.max(0,f.life)+')');fg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=fg;x.fillRect(f.x-60,f.y-60,120,120)}
+      else{f.x+=f.vx;f.y+=f.vy;f.vy+=.08;f.life-=.025;x.fillStyle='rgba(255,255,255,'+Math.max(0,f.life)+')';x.fillRect(f.x,f.y,2,2)}
+      if(f.life<=0)fx.splice(q,1)}
+  }
+  function loop(){t+=.016;if(Math.random()<.011&&meteors.length<3)spawn();
+    if(burst>=0){burst+=.06;if(burst>9)burst=-1}else if(Math.random()<.0009)burst=0;
+    draw();requestAnimationFrame(loop)}
+  size();window.addEventListener('resize',size);
+  if(still)draw();else requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
